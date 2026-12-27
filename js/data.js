@@ -437,44 +437,6 @@ window.PORTFOLIO = {
       tech: ["Python", "OCR", "Validation Pipeline", "Human-in-the-Loop"],
       links: { demo: "", github: "" },
     },
-    {
-      id: "enterprise-suite",
-      title: "Enterprise Web Systems Suite",
-      emoji: "🧩",
-      icon: "layers",
-      category: ["web"],
-      badge: "GitHub Portfolio Projects",
-      description:
-        "Three focused full-stack systems demonstrating clean Laravel architecture, Filament admin tooling, and real-time communication.",
-      features: [
-        "Interactive Blog Platform — Decoupled Laravel API + Vue.js SPA with auth, threaded comments & full-text search",
-        "Employee & Department HR System — Filament-powered Laravel admin panel with role-based permissions",
-        "School Management System — Laravel + Pusher real-time private chat secured with Sanctum & granular RBAC",
-      ],
-      architecture: {
-        role: "Full-Stack Laravel Architect",
-        challenge:
-          "Demonstrate maintainable, domain-clean patterns across SPA publishing, enterprise HR administration, and real-time educational messaging.",
-        solution:
-          "Applied PSR-4 modular architecture, Sanctum token scoping, Filament administrative workflows, Vue.js decoupled front-ends, and Pusher WebSocket channels.",
-        metrics: [
-          "Decoupled Laravel + Vue SPA",
-          "Filament RBAC Admin",
-          "Pusher Private Channels",
-          "Sanctum Token Security",
-        ],
-        pipeline: [
-          { stage: "01 · Blog", title: "Laravel + Vue SPA", detail: "Threaded Search & Auth" },
-          { stage: "02 · HR", title: "Filament Admin", detail: "Dept & Role Controls" },
-          { stage: "03 · School", title: "Sanctum + Pusher", detail: "Real-Time Private Chat" },
-        ],
-      },
-      tech: ["Laravel", "Vue.js", "Filament", "Pusher", "Sanctum", "MySQL"],
-      links: {
-        github: "https://github.com/X-Dynamite-X",
-        demo: "",
-      },
-    },
   ],
 
   /* ---------------------------------------------------------------- */
@@ -486,6 +448,9 @@ window.PORTFOLIO = {
     { id: "litebrowser", name: "LiteBrowser", lang: "C++17", url: "https://github.com/X-Dynamite-X/browser" },
     { id: "qallib", name: "Qallib", lang: "Python", url: "https://github.com/X-Dynamite-X/qallib" },
     { id: "portwatch", name: "PortWatch", lang: "Python", url: "https://github.com/X-Dynamite-X/port_open_check" },
+    { id: "blog", name: "Blog platform", lang: "Laravel, Vue", url: "https://github.com/X-Dynamite-X/BlogPlatform" },
+    { id: "hr", name: "Staff admin", lang: "Laravel, Filament", url: "https://github.com/X-Dynamite-X/em_filament" },
+    { id: "school", name: "School system", lang: "Laravel, Pusher", url: "https://github.com/X-Dynamite-X/School_project_10" },
   ],
 
   /* ---------------------------------------------------------------- */

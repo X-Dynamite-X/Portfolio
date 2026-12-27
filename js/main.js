@@ -41,15 +41,8 @@
     $("#services").innerHTML = t.build.items
       .map((s, i) => `<li><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div><p class="kit">${ltr(s.k)}</p><a class="link" href="#brief" data-topic="${SERVICE_TOPIC[i]}" aria-label="${esc(`${t.build.ask}: ${s.t}`)}">${esc(t.build.ask)}</a></div></li>`).join("");
 
-    $("#projects").innerHTML = projects()
-      .map((p) => `<li><button type="button" data-project="${p.id}">
-        <span class="p-name">${esc(p.title.split(" — ")[0])}</span>
-        <span class="p-about">${esc(p.description)}</span>
-        <span class="p-tech">${ltr(p.tech.slice(0, 4).join(", "))}</span>
-        <span class="p-open">${esc(t.work.open)}</span></button></li>`).join("");
-
     $("#tools").innerHTML = BASE.tools
-      .map((x) => `<li><a href="${x.url}" target="_blank" rel="noopener"><strong>${ltr(x.name)}</strong><span>${esc(t.work.tools[x.id])}</span><small>${ltr(x.lang)}</small></a></li>`).join("");
+      .map((x) => `<li><a href="${x.url}" target="_blank" rel="noopener"><strong>${t.work.names[x.id] ? esc(t.work.names[x.id]) : ltr(x.name)}</strong><span>${esc(t.work.tools[x.id])}</span><small>${ltr(x.lang)}</small></a></li>`).join("");
 
     // Roles at the same company, one after the other, share one heading
     const companies = [];
@@ -118,8 +111,8 @@
     } else {
       const p = projects().find((x) => x.id === id);
       if (!p) return;
-      title = p.title;
-      text = p.description;
+      title = read(`work.${id}.title`) ?? p.title;
+      text = read(`work.${id}.line`) ?? p.description;
       body = `<h3>${esc(t.challenge)}</h3><p>${esc(p.challenge || p.architecture.challenge)}</p>
         <h3>${esc(t.solution)}</h3><p>${esc(p.solution || p.architecture.solution)}</p>
         <h3>${esc(t.features)}</h3><ul>${list(p.features)}</ul>

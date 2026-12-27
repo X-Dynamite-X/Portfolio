@@ -119,10 +119,51 @@
       </section>
 
       <section id="work" class="wrap" tabindex="-1">
-        <h2 data-i18n="work.title">Applications I have built</h2>
-        <ul class="projects" id="projects"></ul>
+        <h2 data-i18n="work.title">More things I have built</h2>
+        <p class="seen"><span data-i18n="work.seen">In the film above:</span>
+          <button class="link" type="button" data-chapter="2">SADD</button>
+          <button class="link" type="button" data-chapter="3">Laravel Dev</button>
+          <button class="link" type="button" data-chapter="4">ShopJo</button>
+          <button class="link" type="button" data-chapter="5">PsychAI</button></p>
+
+        <article class="case">
+          <figure>
+            <picture>
+              <source media="(max-width: 900px)" srcset="assets/talent-match-small.webp" width="1000" height="909" />
+              <img src="assets/talent-match.webp" width="1600" height="1000" loading="lazy" data-i18n-alt="work.talent-match.alt" alt="Candidates for a Laravel job, each with a match score and the reason for it" />
+            </picture>
+            <figcaption data-i18n="work.talent-match.caption">The real app, in Arabic, with made-up people</figcaption>
+          </figure>
+          <div>
+            <h3 data-i18n="work.talent-match.title">Talent Match Hub</h3>
+            <p data-i18n="work.talent-match.line">Helps a company fill a job from its own staff. It reads every CV, scores how well each person fits, and explains the score.</p>
+            <p class="kit"><bdi dir="ltr">Laravel, GPT-4o</bdi></p>
+            <button class="link" type="button" data-project="talent-match" data-i18n="film.details">How it was built</button>
+          </div>
+        </article>
+
+        <article class="case case-flip">
+          <figure>
+            <div class="scan">
+              <div class="id-card" aria-hidden="true"><i></i><b></b><b></b><b class="unsure"></b></div>
+              <dl>
+                <div><dt data-i18n="work.gov-ocr.name">Name</dt><dd data-i18n="work.gov-ocr.person">Sara Ali</dd><dd data-i18n="work.gov-ocr.sure">Clear, accepted</dd></div>
+                <div><dt data-i18n="work.gov-ocr.number">ID number</dt><dd><bdi dir="ltr">000 123 000</bdi></dd><dd data-i18n="work.gov-ocr.sure">Clear, accepted</dd></div>
+                <div class="unsure"><dt data-i18n="work.gov-ocr.expiry">Expiry date</dt><dd><bdi dir="ltr">2031-04-1?</bdi></dd><dd data-i18n="work.gov-ocr.unsure">Unsure, sent to a person</dd></div>
+              </dl>
+            </div>
+            <figcaption data-i18n="work.gov-ocr.caption">An illustration, with made-up data</figcaption>
+          </figure>
+          <div>
+            <h3 data-i18n="work.gov-ocr.title">ID document checks</h3>
+            <p data-i18n="work.gov-ocr.line">Reads a photographed ID and checks it against the records. Expired cards are flagged at once, and when a reading is unsure, a person decides.</p>
+            <p class="kit"><bdi dir="ltr">Python, OCR</bdi></p>
+            <button class="link" type="button" data-project="gov-ocr" data-i18n="film.details">How it was built</button>
+          </div>
+        </article>
+
         <div class="tools">
-          <h3 data-i18n="work.toolsTitle">Tools I publish on GitHub</h3>
+          <h3 data-i18n="work.toolsTitle">Code I publish on GitHub</h3>
           <ul id="tools"></ul>
           <a class="link" href="https://github.com/X-Dynamite-X?tab=repositories" target="_blank" rel="noopener" data-i18n="work.all">All repositories</a>
         </div>

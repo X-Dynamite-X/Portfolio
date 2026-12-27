@@ -30,7 +30,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; }
 h2 { font-size: clamp(2.2rem, 5.4vw, 4.75rem); line-height: 1.08; letter-spacing: var(--tight); }
-:root:lang(ar) :is(h1, h2, h3, .p-name) { font-weight: 700; }
+:root:lang(ar) :is(h1, h2, h3) { font-weight: 700; }
 :lang(ar) h2 { line-height: 1.35; }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -106,19 +106,42 @@ section:focus { outline: none; }
 .services { margin-block-start: clamp(36px, 5vw, 72px); }
 .services li { display: grid; grid-template-columns: 5fr 5fr 3fr; gap: 10px 4vw; padding-block: clamp(20px, 2.2vw, 32px); border-block-start: 1px solid var(--line); align-items: baseline; }
 .services h3 { font-size: clamp(1.35rem, 2.3vw, 2.1rem); line-height: 1.3; }
-.kit, .p-tech, .tools small, .when { color: var(--ink-dim); }
+.kit, .tools small, .when { color: var(--ink-dim); }
 
-.projects { margin-block-start: clamp(36px, 5vw, 72px); display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
-.projects li { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
-.projects button { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 14px; align-content: start; width: 100%; padding: clamp(22px, 2.6vw, 40px); background: #cbd6dc; transition: background-color .25s, color .25s; }
-.projects button:hover, .projects button:focus-visible { background: var(--ink); color: var(--bone); }
-.p-name { font: 600 clamp(1.5rem, 2.7vw, 2.6rem)/1.2 var(--display); letter-spacing: var(--tight); }
-.p-about { max-width: 52ch; }
-.projects button:is(:hover, :focus-visible) .p-tech { color: var(--bone-dim); }
-.p-open { font-weight: 600; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+.seen { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-block-start: 20px; }
+.case { display: grid; grid-template-columns: 8fr 4fr; align-items: center; gap: 28px 5vw; margin-block-start: clamp(48px, 7vw, 110px); }
+.case-flip { grid-template-columns: 4fr 7fr; }
+.case-flip figure { order: 1; }
+.case figure { margin: 0; }
+.case img { width: 100%; border-radius: 8px; box-shadow: 0 0 0 1px #101a2214, 0 30px 60px -20px #101a2259; }
+.case figcaption { margin-block-start: 14px; font-size: .95rem; color: var(--ink-dim); }
+.case h3 { font-size: clamp(1.8rem, 3.3vw, 3.2rem); line-height: 1.15; letter-spacing: var(--tight); }
+:lang(ar) .case h3 { line-height: 1.4; }
+.case p { margin-block-start: 16px; max-width: 44ch; font-size: 1.15rem; }
+.case .kit { margin-block: 12px 6px; font-size: 1rem; }
+
+/* A drawn ID on the left, what the program read from it on the right. Amber = a person is needed */
+.scan { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: clamp(24px, 3.4vw, 56px); padding: clamp(24px, 4vw, 64px); background: var(--night); color: var(--bone); border-radius: 8px; }
+.id-card { display: grid; grid-template-columns: 2fr 3fr; grid-template-rows: repeat(3, 1fr); gap: 12% 9%; aspect-ratio: 1.586; padding: 11%; background: var(--bone); border-radius: 8px; }
+.id-card i { grid-row: 1 / -1; border-radius: 3px; background: radial-gradient(circle at 50% 36%, #44535f 21%, transparent 22%), radial-gradient(ellipse 46% 34% at 50% 100%, #44535f 98%, transparent) #c9d0d2; }
+.id-card b { align-self: center; height: 55%; border-radius: 2px; background: #a9b4ba; outline: 2px solid #3f86c4; outline-offset: 4px; }
+.id-card .unsure { outline-color: #c46a00; background: repeating-linear-gradient(100deg, #a9b4ba 0 7px, #d8d6cd 7px 11px); }
+.scan dl > div { padding-block: 12px; border-block-start: 1px solid var(--line); }
+.scan dl > div:first-child { border: 0; }
+.scan dt, .scan dd + dd { font-size: .95rem; color: var(--bone-dim); }
+.scan dt + dd { font-size: 1.25rem; font-weight: 600; }
+.scan .unsure dd + dd { color: var(--amber); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes settle { from { transform: translateY(48px) scale(.94); } }
+    .case :is(picture, .scan) { animation: settle auto cubic-bezier(.16, 1, .3, 1) backwards; animation-timeline: view(); animation-range: entry; }
+  }
+}
 
 .tools { display: grid; grid-template-columns: 4fr 9fr; gap: 24px 4vw; margin-block-start: clamp(56px, 7vw, 110px); }
 .tools h3 { font-size: clamp(1.35rem, 2.3vw, 2.1rem); line-height: 1.3; }
+.case picture { display: block; }
 .tools li a { display: grid; grid-template-columns: 9rem 1fr auto; gap: 4px 24px; padding-block: 16px; border-block-start: 1px solid var(--line); text-decoration: none; }
 .tools li a:hover strong { color: var(--rust); text-decoration: underline; text-underline-offset: .3em; }
 .tools small { font-size: .95rem; }
@@ -131,6 +154,8 @@ section:focus { outline: none; }
 .as { font-size: 1.2rem; font-weight: 600; line-height: 1.45; }
 .roles ul { margin-block-start: 14px; padding-inline-start: 1.1em; display: grid; gap: 8px; max-width: 72ch; list-style: disc; }
 .roles li::marker { color: var(--rust); }
+
+@media (max-width: 560px) { .scan { grid-template-columns: 1fr; } .id-card { width: min(100%, 240px); } }
 
 /* ------------------------------- Night ------------------------------- */
 .night { padding-block-end: clamp(60px, 7vw, 110px); }
@@ -189,8 +214,9 @@ body:has(dialog[open]) { overflow: hidden; }
 /* ------------------------------- Phones ------------------------------ */
 @media (max-width: 900px) {
   .top nav a:not(.nav-contact) { display: none; }
-  .services li, .tools, .jobs > li, .credits > div, .contact-grid, .projects { grid-template-columns: 1fr; }
+  .services li, .tools, .jobs > li, .credits > div, .contact-grid, .case { grid-template-columns: 1fr; }
   .tools > .link { grid-column: 1; }
+  .case-flip figure { order: 0; }
   .credits ul:not(.edu) { grid-template-columns: 1fr 1fr; gap: 4px 16px; }
   .credits li { overflow-wrap: anywhere; }
   .tools li a { grid-template-columns: 1fr auto; }
