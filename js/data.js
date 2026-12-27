@@ -363,7 +363,7 @@ window.PORTFOLIO = {
       },
       tech: ["Laravel", "PHP", "MySQL", "Google Gemini AI", "TailwindCSS", "Docker", "AES / MFA"],
       links: {
-        github: "https://github.com/X-DynamiteX/PsychAI",
+        github: "https://github.com/X-Dynamite-X/PsychAI",
         demo: "",
       },
     },
@@ -475,6 +475,17 @@ window.PORTFOLIO = {
         demo: "",
       },
     },
+  ],
+
+  /* ---------------------------------------------------------------- */
+  /*  Public tools on GitHub (text in i18n.js, keyed by id)            */
+  /* ---------------------------------------------------------------- */
+  tools: [
+    { id: "jarvis", name: "Jarvis", lang: "Rust", url: "https://github.com/X-Dynamite-X/jarvis" },
+    { id: "netdesk", name: "NetDesk", lang: "Rust, Flutter", url: "https://github.com/X-Dynamite-X/NetDesk" },
+    { id: "litebrowser", name: "LiteBrowser", lang: "C++17", url: "https://github.com/X-Dynamite-X/browser" },
+    { id: "qallib", name: "Qallib", lang: "Python", url: "https://github.com/X-Dynamite-X/qallib" },
+    { id: "portwatch", name: "PortWatch", lang: "Python", url: "https://github.com/X-Dynamite-X/port_open_check" },
   ],
 
   /* ---------------------------------------------------------------- */

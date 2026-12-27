@@ -2,439 +2,192 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="light dark" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a1117" />
   <script>
-    try {
-      var savedScheme = localStorage.getItem("color-scheme");
-      if (savedScheme === "light" || savedScheme === "dark") {
-        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
-      }
-      var savedLang = localStorage.getItem("portfolio-lang");
-      if (savedLang === "ar") {
-        document.documentElement.lang = "ar";
-        document.documentElement.dir = "rtl";
-      }
-    } catch {}
+    (function (d) {
+      var lang;
+      try { lang = localStorage.getItem("portfolio-lang"); } catch (e) {}
+      if (!lang) lang = /^ar\b/i.test(navigator.language || "") ? "ar" : "en";
+      d.lang = lang;
+      d.dir = lang === "ar" ? "rtl" : "ltr";
+      d.classList.add("js");
+    })(document.documentElement);
   </script>
-  <title>Abd Al-Rahman Ahmad — Back-End Software Engineer &amp; Technical Lead</title>
-  <meta name="description" content="Abd Al-Rahman Ahmad — Back-End Software Engineer & Technical Lead. Laravel, Python/Django, Flutter, AI Agents, Cybersecurity & DevOps. Author of Laravel Dev." />
-  <meta name="theme-color" content="#06090d" />
-  <meta property="og:title" content="Abd Al-Rahman Ahmad — Back-End Software Engineer & Technical Lead" />
-  <meta property="og:description" content="Laravel · Python/Django · Flutter · AI Security SaaS · DevOps. Author of Laravel Dev." />
+  <title>Abd Al-Rahman Ahmad, Back-End Engineer &amp; Technical Lead</title>
+  <meta name="description" content="Back-end engineer and technical lead in Amman, Jordan. Laravel, Django, Flutter, AI agents, security and servers." />
+  <meta property="og:title" content="Abd Al-Rahman Ahmad, Back-End Engineer &amp; Technical Lead" />
+  <meta property="og:description" content="Platforms, security systems and mobile apps, from the first line of code to the live server." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23047857'/><path d='M50 14 82 32v36L50 86 18 68V32z' fill='none' stroke='%2334d399' stroke-width='4' opacity='.45'/><text x='50' y='63' font-size='38' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>AA</text></svg>" />
-
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a1117'/><g fill='%23ffb254'><rect x='6' y='14' width='5' height='12'/><rect x='21' y='10' width='5' height='16'/></g><rect x='13.5' y='6' width='5' height='20' fill='%23f1ece2'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..700&family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <a href="#hero-title" class="skip-link visually-hidden" id="skipLink">Skip to main content</a>
-  <div class="scroll-sentinel" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"></div>
-  <div class="grid-bg" aria-hidden="true"></div>
-  <div class="noise-bg" aria-hidden="true"></div>
-  <canvas id="bg" aria-hidden="true"></canvas>
-  <div class="glow glow-1" aria-hidden="true"></div>
-  <div class="glow glow-2" aria-hidden="true"></div>
+  <a class="skip" href="#build" data-i18n="skip">Skip to services</a>
 
-  <!-- ============================ HEADER / NAV ============================ -->
-  <header class="site-header" id="nav">
-    <div class="container nav-inner">
-      <a href="#home" class="logo">
-        <span class="logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
-            <rect x="1.5" y="1.5" width="33" height="33" rx="10" fill="url(#logoGrad)" stroke="rgba(255,255,255,0.22)" />
-            <path d="M18 5.5 29 11.8v12.4L18 30.5 7 24.2V11.8z" stroke="rgba(255,255,255,0.24)" stroke-width="1.1" />
-            <text x="18" y="22" text-anchor="middle" fill="#fff" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" letter-spacing=".5">AA</text>
-            <defs>
-              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#059669" />
-                <stop offset="1" stop-color="#0f766e" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </span>
-        <span class="logo-stack">
-          <span class="logo-text" data-bind="shortName">Abd Al-Rahman</span>
-          <span class="logo-sub" aria-hidden="true">sys.lead()</span>
-        </span>
-      </a>
-
-      <nav class="nav-pill" aria-label="Primary">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#about" data-i18n="nav.about">About</a></li>
-          <li><a href="#services" data-i18n="nav.services">Expertise</a></li>
-          <li><a href="#laravel-dev" data-i18n="nav.laravelDev">Laravel Dev</a></li>
-          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
-          <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
-          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="cmd-btn" id="cmdBtn" type="button" aria-label="Open quick command palette">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-          <span class="cmd-btn-label" data-i18n="cmdTrigger">Command</span>
-          <kbd class="kbd" aria-hidden="true">⌘K</kbd>
-        </button>
-
-        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language to Arabic">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-          </svg>
-          <span id="langLabel">العربية</span>
-        </button>
-
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
-          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
-
-        <button class="icon-btn menu-btn" id="menuOpenBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h12" />
-          </svg>
-        </button>
-      </div>
-    </div>
+  <header class="top">
+    <a class="top-name" href="#film" data-i18n="hero.name">Abd Al-Rahman Ahmad</a>
+    <nav aria-label="Main">
+      <a href="#build" data-i18n="nav.build">Services</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#experience" data-i18n="nav.experience">Experience</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a class="nav-contact" href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <button class="lang" id="lang" type="button">العربية</button>
   </header>
 
-  <main id="main-content">
-    <!-- ============================ HERO ============================ -->
-    <section class="hero" id="home" tabindex="-1">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <div class="hero-meta reveal">
-            <span class="badge" id="availBadge">
-              <span class="dot" aria-hidden="true"></span>
-              <span data-i18n="hero.badge">Open to Senior &amp; Lead Roles</span>
-            </span>
-            <span class="loc-pill">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-              <span data-i18n="hero.location">Amman, Jordan</span>
-            </span>
-            <span class="scale-pill">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-              <span data-i18n="hero.scaleTag">1M+ Users Scaled</span>
-            </span>
-          </div>
+  <main>
+    <!-- The film: one sticky stage, six scenes driven by scroll (js/film.js) -->
+    <section class="film" id="film" aria-labelledby="name">
+      <div class="stage" id="stage">
+        <canvas id="canvas" aria-hidden="true"></canvas>
+        <div class="shade" aria-hidden="true"></div>
 
-          <h1 class="reveal" id="hero-title" tabindex="-1">
-            <span data-i18n="hero.nameFirst">Abd Al-Rahman</span>
-            <span class="gradient-text" data-i18n="hero.nameLast">Ahmad</span>
-          </h1>
-
-          <div class="typing-bar reveal" aria-live="polite">
-            <span class="prompt" aria-hidden="true">$ </span>
-            <span id="typed"></span>
-            <span class="caret" aria-hidden="true"></span>
-          </div>
-
-          <p class="lead reveal" data-i18n="hero.tagline">
-            Back-end-focused Software Engineer &amp; Technical Lead shipping production systems across web, mobile, and security stacks (Laravel, Python/Django, Flutter, Vue/Nuxt) — from 1M+ user platforms to multi-tenant AI security SaaS and local developer tooling.
-          </p>
-
-          <div class="hero-cta reveal">
-            <a href="#laravel-dev" class="btn btn-primary">
-              <span data-i18n="hero.ctaPrimary">Explore Laravel Dev</span>
-              <svg class="dir-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-            <a href="#projects" class="btn btn-ghost" data-i18n="hero.ctaProjects">Selected Projects</a>
-            <a href="assets/Abd_AlRahman_Ahmad_CV.pdf" download="Abd_AlRahman_Ahmad_CV.pdf" class="btn btn-ghost" id="heroCvBtn">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-              <span data-i18n="hero.ctaCv">Download CV</span>
-            </a>
-            <a href="#contact" class="btn btn-ghost" data-i18n="hero.ctaContact">Contact Me</a>
-          </div>
-
-          <div class="socials reveal" id="heroSocials"></div>
-        </div>
-
-        <!-- Interactive Engineering Telemetry Deck -->
-        <div class="hero-visual reveal">
-          <div class="deck-card" id="heroDeck">
-            <div class="deck-chrome">
-              <div class="deck-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div class="deck-tabs" role="tablist" aria-label="Engineering preview views" id="deckTabs">
-                <button type="button" class="deck-tab" role="tab" aria-selected="true" data-deck="topology" id="deck-tab-topology">Architecture</button>
-                <button type="button" class="deck-tab" role="tab" aria-selected="false" tabindex="-1" data-deck="sadd" id="deck-tab-sadd">SADD Engine</button>
-                <button type="button" class="deck-tab" role="tab" aria-selected="false" tabindex="-1" data-deck="ld" id="deck-tab-ld">Laravel Dev</button>
-              </div>
-              <div class="deck-status">
-                <span class="dot" aria-hidden="true"></span>
-                <span class="deck-status-txt" data-i18n="hero.consoleStatus">SYSTEMS ONLINE</span>
-              </div>
-            </div>
-
-            <div class="deck-body" id="deckPanel" role="tabpanel" aria-labelledby="deck-tab-topology" tabindex="0"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="stats" id="stats"></div>
-      </div>
-    </section>
-
-    <!-- ============================ ABOUT & CREDENTIALS ============================ -->
-    <section class="section" id="about" tabindex="-1">
-      <div class="container">
-        <header class="section-head reveal">
-          <span class="eyebrow" data-i18n="sections.about.eyebrow">01 · Profile &amp; Credentials</span>
-          <h2>
-            <span data-i18n="sections.about.titlePre">Engineering</span>
-            <span class="gradient-text" data-i18n="sections.about.titleAccent">reliability at scale</span>
-          </h2>
-        </header>
-
-        <div class="bento-about">
-          <article class="card bento-summary reveal">
+        <article class="scene s-hero" data-scene>
+          <h1 id="name" data-i18n="hero.name">Abd Al-Rahman Ahmad</h1>
+          <div class="hero-foot">
             <div>
-              <div class="bento-label" data-i18n="about.summaryLabel">Professional Summary</div>
-              <div id="aboutText"></div>
+              <p class="role" data-i18n="hero.role">Back-end engineer and technical lead, Amman</p>
+              <p data-i18n="hero.line">I build what runs behind the screen: platforms, security systems and mobile apps, from the first line of code to the live server.</p>
             </div>
-            <div class="chips" id="aboutTags"></div>
-          </article>
-
-          <div class="code-card reveal" aria-label="Developer profile blueprint">
-            <div class="code-top">
-              <div class="code-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div class="code-modes" role="group" aria-label="Code format">
-                <button type="button" class="code-mode-btn" data-mode="json" aria-pressed="true" data-i18n="about.modeJson">profile.json</button>
-                <button type="button" class="code-mode-btn" data-mode="yaml" aria-pressed="false" data-i18n="about.modeYaml">stack.yml</button>
-              </div>
-              <button type="button" class="code-copy-btn" id="copyProfileBtn" aria-label="Copy profile snippet">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-                <span data-i18n="about.copyCode">Copy</span>
-              </button>
-            </div>
-            <pre role="region" aria-label="Developer profile code" tabindex="0"><code id="codeProfile"></code></pre>
+            <p class="actions">
+              <a class="btn" href="#contact" data-i18n="hero.start">Start a project</a>
+              <a class="link" href="assets/Abd_AlRahman_Ahmad_CV.pdf" download data-i18n="hero.cv">Download CV</a>
+            </p>
           </div>
+        </article>
 
-          <div class="edu-grid reveal" id="eduGrid"></div>
-        </div>
-      </div>
-    </section>
+        <article class="scene at-start" data-scene>
+          <h2 data-i18n="scale.title">1M+ registered users</h2>
+          <p data-i18n="scale.line">I led the technical direction for the four developers behind this e-commerce platform. One database takes the writes, another answers the reads.</p>
+        </article>
 
-    <!-- ============================ EXPERTISE ============================ -->
-    <section class="section" id="services" tabindex="-1">
-      <div class="container">
-        <header class="section-head reveal">
-          <span class="eyebrow" data-i18n="sections.services.eyebrow">02 · Core Expertise</span>
-          <h2>
-            <span data-i18n="sections.services.titlePre">Architecture, security, mobile &amp;</span>
-            <span class="gradient-text" data-i18n="sections.services.titleAccent">DevOps</span>
-          </h2>
-        </header>
-        <div class="services" id="servicesGrid"></div>
-      </div>
-    </section>
-
-    <!-- ============================ LARAVEL DEV SPOTLIGHT ============================ -->
-    <section class="section spotlight-section" id="laravel-dev" tabindex="-1">
-      <div class="container">
-        <header class="section-head reveal">
-          <span class="eyebrow" data-i18n="sections.laravelDev.eyebrow">03 · Flagship Open-Source Tool</span>
-          <h2>
-            <span class="gradient-text" data-i18n="sections.laravelDev.titleAccent">Laravel Dev</span>
-            <span data-i18n="sections.laravelDev.titlePost">— Complete Feature Breakdown</span>
-          </h2>
-        </header>
-
-        <div class="spotlight card reveal" id="laravelDevBox"></div>
-      </div>
-    </section>
-
-    <!-- ============================ PROJECTS ============================ -->
-    <section class="section" id="projects" tabindex="-1">
-      <div class="container">
-        <header class="section-head reveal">
-          <span class="eyebrow" data-i18n="sections.projects.eyebrow">04 · Projects &amp; Hackathons</span>
-          <h2>
-            <span data-i18n="sections.projects.titlePre">Production systems &amp;</span>
-            <span class="gradient-text" data-i18n="sections.projects.titleAccent">AI platforms</span>
-          </h2>
-        </header>
-        <div class="filters reveal" id="projectFilters"></div>
-        <div class="projects" id="projectsGrid"></div>
-      </div>
-    </section>
-
-    <!-- ============================ EXPERIENCE ============================ -->
-    <section class="section" id="experience" tabindex="-1">
-      <div class="container">
-        <header class="section-head reveal">
-          <span class="eyebrow" data-i18n="sections.experience.eyebrow">05 · Work Experience</span>
-          <h2>
-            <span data-i18n="sections.experience.titlePre">Leadership &amp;</span>
-            <span class="gradient-text" data-i18n="sections.experience.titleAccent">career timeline</span>
-          </h2>
-        </header>
-        <ol class="timeline" id="timeline"></ol>
-      </div>
-    </section>
-
-    <!-- ============================ SKILLS ============================ -->
-    <section class="section" id="skills" tabindex="-1">
-      <div class="container">
-        <header class="section-head reveal">
-          <span class="eyebrow" data-i18n="sections.skills.eyebrow">06 · Technical Stack</span>
-          <h2>
-            <span data-i18n="sections.skills.titlePre">Tools, frameworks &amp;</span>
-            <span class="gradient-text" data-i18n="sections.skills.titleAccent">security arsenal</span>
-          </h2>
-        </header>
-        <div class="tabs-scroll reveal">
-          <div class="tabs" role="tablist" aria-label="Skill categories" id="skillTabs"></div>
-        </div>
-        <div class="skills-grid" id="skillsGrid" role="tabpanel"></div>
-      </div>
-    </section>
-
-    <!-- ============================ CONTACT ============================ -->
-    <section class="section" id="contact" tabindex="-1">
-      <div class="container">
-        <div class="contact-card reveal">
-          <span class="eyebrow" data-i18n="sections.contact.eyebrow">07 · Contact</span>
-          <h2>
-            <span data-i18n="sections.contact.titlePre">Let's build something</span>
-            <span class="gradient-text" data-i18n="sections.contact.titleAccent">resilient together</span>
-          </h2>
-          <p data-i18n="sections.contact.desc">
-            Based in Amman, Jordan — available for Back-End / Technical Lead roles, AI &amp; Security consulting, and freelance engineering.
+        <article class="scene at-end" data-scene>
+          <h2 data-i18n="sadd.title">SADD</h2>
+          <p data-i18n="sadd.line">A security platform that runs 15+ scanners against a website. An AI agent then removes the false alarms and writes the plan to fix what is real.</p>
+          <p class="actions">
+            <a class="link" href="https://sadd.roayatalmostaqbal.net" target="_blank" rel="noopener" data-i18n="film.visit">Open the platform</a>
+            <button class="link" type="button" data-project="sadd" data-i18n="film.details">How it was built</button>
           </p>
+        </article>
 
-          <div class="contact-actions">
-            <a class="btn btn-primary" id="mailBtn" href="mailto:abdarhamnahmad@gmail.com">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              <span data-i18n="sections.contact.emailBtn">Email Me</span>
-            </a>
-            <button class="btn btn-ghost" id="copyEmailBtn" type="button">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-              <span data-bind="contact.email">abdarhamnahmad@gmail.com</span>
-            </button>
-            <button class="btn btn-ghost" id="copyPhoneBtn" type="button">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span data-bind="contact.phone">+962 788 793 307</span>
-            </button>
-            <a class="btn btn-ghost" href="assets/Abd_AlRahman_Ahmad_CV.pdf" download="Abd_AlRahman_Ahmad_CV.pdf" id="contactCvBtn">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-              <span data-i18n="sections.contact.cvBtn">Download CV (.pdf)</span>
-            </a>
+        <article class="scene at-start s-ld" data-scene>
+          <div class="ld-text">
+            <h2 data-i18n="ld.title">Laravel Dev</h2>
+            <p data-i18n="ld.line">My open-source desktop app for running projects on your own machine: local domains, a live SQL profiler, a database manager and deploys in one window.</p>
+            <p class="actions">
+              <a class="link" href="https://github.com/X-Dynamite-X/laravel-dev-tool" target="_blank" rel="noopener" data-i18n="film.source">Source on GitHub</a>
+              <button class="link" type="button" data-project="laravel-dev" data-i18n="film.details">How it was built</button>
+            </p>
           </div>
+          <div class="screen"><img id="screen" src="assets/laravel-dev-profiler.webp" width="1500" height="938" data-i18n-alt="ld.alt" alt="Laravel Dev showing the requests and queries of a local shop project" /></div>
+        </article>
 
-          <div class="socials center" id="contactSocials"></div>
+        <article class="scene at-end" data-scene>
+          <h2 data-i18n="shop.title">ShopJo</h2>
+          <p data-i18n="shop.line">A marketplace for many vendors. The website and the Flutter app share one Laravel API, with live messaging and Google sign-in.</p>
+          <p class="actions"><button class="link" type="button" data-project="shopjo" data-i18n="film.details">How it was built</button></p>
+        </article>
+
+        <article class="scene at-start" data-scene>
+          <h2 data-i18n="psych.title">48 hours</h2>
+            <p data-i18n="psych.line">PsychAI, an Arabic mental-health chatbot. I led a team of three developers from idea to a working product at Salam Hack 2025.</p>
+            <p class="actions">
+              <a class="link" href="https://github.com/X-Dynamite-X/PsychAI" target="_blank" rel="noopener" data-i18n="film.source">Source on GitHub</a>
+              <button class="link" type="button" data-project="psychai" data-i18n="film.details">How it was built</button>
+            </p>
+        </article>
+
+        <div class="player">
+          <button id="pause" type="button" aria-label="Pause motion">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z" /><path class="i-play" d="M4 2.5v11L13 8z" /></svg>
+          </button>
+          <ol id="chapters"></ol>
         </div>
       </div>
     </section>
+
+    <div class="day">
+      <section id="build" class="wrap" tabindex="-1">
+        <h2 data-i18n="build.title">What I can build for you</h2>
+        <ul class="services" id="services"></ul>
+      </section>
+
+      <section id="work" class="wrap" tabindex="-1">
+        <h2 data-i18n="work.title">Applications I have built</h2>
+        <ul class="projects" id="projects"></ul>
+        <div class="tools">
+          <h3 data-i18n="work.toolsTitle">Tools I publish on GitHub</h3>
+          <ul id="tools"></ul>
+          <a class="link" href="https://github.com/X-Dynamite-X?tab=repositories" target="_blank" rel="noopener" data-i18n="work.all">All repositories</a>
+        </div>
+      </section>
+
+      <section id="experience" class="wrap" tabindex="-1">
+        <h2 data-i18n="experience.title">Where I have worked</h2>
+        <ol class="jobs" id="jobs"></ol>
+      </section>
+    </div>
+
+    <div class="night">
+      <section id="skills" class="wrap" tabindex="-1">
+        <h2 data-i18n="skills.title">Skills</h2>
+        <dl class="credits" id="credits"></dl>
+      </section>
+
+      <section id="contact" class="wrap" tabindex="-1">
+        <h2 data-i18n="contact.title">Tell me what you want to build</h2>
+        <div class="contact-grid">
+        <form id="brief">
+          <fieldset>
+            <legend data-i18n="contact.pick">I need</legend>
+            <div class="topics" id="topics"></div>
+          </fieldset>
+          <p class="note" data-i18n="contact.note">Your message, ready to send:</p>
+          <p class="message" id="message" aria-live="polite"></p>
+          <p class="send">
+            <a class="btn" id="whatsapp" href="https://wa.me/962788793307" target="_blank" rel="noopener" data-i18n="contact.whatsapp">Send on WhatsApp</a>
+            <a class="btn btn-2" id="telegram" href="https://t.me/+962788793307" target="_blank" rel="noopener" data-i18n="contact.telegram">Send on Telegram</a>
+            <a class="btn btn-2" id="send" href="mailto:abdarhamnahmad@gmail.com" data-i18n="contact.send">Send by email</a>
+          </p>
+        </form>
+        <dl class="reach">
+          <div>
+            <dt data-i18n="contact.email">Email</dt>
+            <dd><a href="mailto:abdarhamnahmad@gmail.com" dir="ltr">abdarhamnahmad@gmail.com</a> <button class="link" type="button" data-copy="abdarhamnahmad@gmail.com" data-i18n="contact.copy">Copy</button></dd>
+          </div>
+          <div>
+            <dt data-i18n="contact.phone">Phone</dt>
+            <dd><a href="tel:+962788793307" dir="ltr">+962 788 793 307</a> <button class="link" type="button" data-copy="+962788793307" data-i18n="contact.copy">Copy</button></dd>
+          </div>
+          <div>
+            <dt>LinkedIn</dt>
+            <dd><a href="https://www.linkedin.com/in/abd-alrahman-ahmad/" target="_blank" rel="noopener" dir="ltr">abd-alrahman-ahmad</a></dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/X-Dynamite-X" target="_blank" rel="noopener" dir="ltr">X-Dynamite-X</a></dd>
+          </div>
+        </dl>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p><bdi dir="ltr">© <span id="year"></span></bdi> <bdi data-bind="name">Abd Al-Rahman Ahmad</bdi> · <bdi data-bind="location">Amman, Jordan</bdi></p>
-      <button type="button" class="footer-cmd-hint" id="footerCmdBtn">
-        <span data-i18n="footerHint">Press Ctrl+K / ⌘K to open Command Palette</span>
-      </button>
-    </div>
-  </footer>
+  <p class="toast" id="toast" role="status"></p>
 
-  <!-- Back to top -->
-  <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-      <path d="M12 19V5M5 12l7-7 7 7" />
-    </svg>
-  </a>
-
-  <!-- Centralized Toast Announcer -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- ============================ DIALOG: COMMAND PALETTE ============================ -->
-  <dialog id="cmdDialog" class="modal cmd-modal" closedby="any" aria-labelledby="cmdTitle">
-    <div class="cmd-shell">
-      <div class="cmd-head">
-        <h2 id="cmdTitle" class="visually-hidden" data-i18n="cmd.title">Quick Command Palette</h2>
-        <svg class="cmd-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m20 20-3.5-3.5" />
-        </svg>
-        <input
-          type="search"
-          id="cmdInput"
-          class="cmd-input"
-          autocomplete="off"
-          spellcheck="false"
-          autofocus
-          aria-label="Search commands, projects, and sections"
-          placeholder="Jump to section, project, Laravel Dev module, or action..."
-        />
-        <button type="button" class="modal-close" id="cmdCloseBtn" aria-label="Close command palette">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="cmd-results" id="cmdResults" role="listbox" aria-label="Command palette options"></div>
-      <div class="cmd-foot">
-        <span data-i18n="cmd.hintNav">↑↓ to navigate · Enter to run</span>
-        <span data-i18n="cmd.hintEsc">Esc to close</span>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- ============================ DIALOG: PROJECT CASE STUDY ============================ -->
-  <dialog id="projectDialog" class="modal case-modal" closedby="any" aria-labelledby="caseTitle">
-    <div class="case-shell" id="caseShell">
-      <div class="case-head">
-        <div class="case-title-wrap">
-          <span class="case-badge" id="caseBadge"></span>
-          <h2 id="caseTitle"></h2>
-        </div>
-        <button type="button" class="modal-close" id="caseCloseBtn" aria-label="Close project details">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="case-body" id="caseBody"></div>
-    </div>
-  </dialog>
-
-  <!-- ============================ DIALOG: MOBILE NAVIGATION DRAWER ============================ -->
-  <dialog id="mobileDrawer" class="drawer-modal" closedby="any" aria-label="Mobile navigation menu">
-    <div class="drawer-sheet">
-      <div class="drawer-head">
-        <span class="logo-text" data-bind="shortName">Abd Al-Rahman</span>
-        <button type="button" class="modal-close" id="menuCloseBtn" aria-label="Close navigation menu" autofocus>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <nav aria-label="Mobile">
-        <ul class="drawer-links" id="drawerLinks">
-          <li><a href="#about" data-i18n="nav.about">About</a></li>
-          <li><a href="#services" data-i18n="nav.services">Expertise</a></li>
-          <li><a href="#laravel-dev" data-i18n="nav.laravelDev">Laravel Dev</a></li>
-          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
-          <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
-          <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="drawer-foot">
-        <button type="button" class="btn btn-ghost btn-sm" id="drawerCmdBtn">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span data-i18n="cmdTrigger">Command</span>
-        </button>
-        <a href="assets/Abd_AlRahman_Ahmad_CV.pdf" download="Abd_AlRahman_Ahmad_CV.pdf" class="btn btn-primary btn-sm" data-i18n="hero.ctaCv">Download CV</a>
-      </div>
-    </div>
+  <dialog id="dialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-in" id="dialogBody"></div>
   </dialog>
 
   <script src="js/data.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/film.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
