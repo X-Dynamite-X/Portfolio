@@ -26,7 +26,7 @@
 <tr>
 <td width="55%" valign="top">
 
-I'm **Abd Al-Rahman Ahmad**, a **Back-End Software Engineer & Technical Lead** based in **Amman, Jordan**, holding a **B.Sc. in Information Security & Networks (GPA 89%)**.
+I'm **Abd Al-Rahman Ahmad**, a **Back-End Software Engineer & Technical Lead** based in **Amman, Jordan**, holding a **Diploma in Information Security & Networks (GPA 89%)**.
 
 - 🏗️ Oversaw the technical direction of a **4-developer team** on a **1M+ registered-user** e-commerce platform (server consolidation, MariaDB Master-Slave replication, custom security scanner)
 - 🛡️ Architecting **[SADD](https://sadd.roayatalmostaqbal.net)** — multi-tenant AI vulnerability management SaaS (Django 5, Celery/Redis, 15+ scanners, Gemini LLM)
@@ -42,7 +42,7 @@ I'm **Abd Al-Rahman Ahmad**, a **Back-End Software Engineer & Technical Lead** b
   "name": "Abd Al-Rahman Ahmad",
   "role": "Back-End Engineer & Tech Lead",
   "location": "Amman, Jordan",
-  "education": "B.Sc. InfoSec & Networks (89%)",
+  "education": "Diploma, InfoSec & Networks (89%)",
   "cert": "Google Python (92.5%)",
   "stack": {
     "backend": ["Laravel", "Django 5", "Celery", "Redis"],

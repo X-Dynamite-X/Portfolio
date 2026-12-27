@@ -56,16 +56,16 @@ window.PORTFOLIO = {
 
   aboutTags: [
     "Amman, Jordan",
-    "B.Sc. InfoSec & Networks (89%)",
+    "Diploma, InfoSec & Networks (89%)",
     "Google Python (92.5%)",
     "Arabic & English",
   ],
 
   education: [
     {
-      badge: "Degree · Feb 2023",
-      title: "B.Sc. in Information Security & Networks",
-      org: "Al-Balqa Applied University, Jordan",
+      badge: "Diploma · Feb 2023",
+      title: "Diploma in Information Security & Networks",
+      org: "Hittin College, Al-Balqa Applied University, Jordan",
       score: "GPA 89%",
     },
     {
